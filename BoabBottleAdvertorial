@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ketterick Point — Keeper's Log</title>
+<style>
+  :root{
+    --night:#0A1826;
+    --deep:#122E44;
+    --fog:#6E8CA0;
+    --salt:#E9DFCB;
+    --lamp:#FFC65C;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:var(--night); color:var(--salt);
+    font:16px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    overflow-x:hidden;
+  }
+  .beam{
+    position:fixed; top:-30vmax; left:50%; width:110vmax; height:110vmax;
+    margin-left:-55vmax; pointer-events:none; z-index:0;
+    background:conic-gradient(from -6deg,
+      rgba(255,198,92,.22) 0deg, rgba(255,198,92,.06) 9deg, transparent 18deg);
+    filter:blur(14px);
+    animation:sweep 14s linear infinite;
+  }
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){ .beam{animation:none; transform:rotate(30deg)} }
+
+  main{position:relative; z-index:1; max-width:44rem; margin:0 auto; padding:14vh 1.5rem 6rem}
+  .eyebrow{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--fog);
+  }
+  h1{
+    font-size:clamp(2.6rem,9vw,4.6rem); font-weight:400; line-height:.95;
+    margin:.4rem 0 .2rem; letter-spacing:-.02em;
+  }
+  h1 em{font-style:italic; color:var(--lamp)}
+  .coords{font-family:ui-monospace,Menlo,monospace; font-size:.8rem; color:var(--fog); margin-bottom:3.5rem}
+
+  .entry{
+    display:grid; grid-template-columns:5.5rem 1fr; gap:1.25rem;
+    padding:1.15rem 0; border-top:1px solid rgba(110,140,160,.28);
+  }
+  .entry:last-child{border-bottom:1px solid rgba(110,140,160,.28)}
+  .hour{
+    font-family:ui-monospace,Menlo,monospace; font-size:.85rem; color:var(--lamp);
+    padding-top:.28rem; letter-spacing:.05em;
+  }
+  .entry p{margin:0}
+  .entry .cond{
+    display:block; font-family:ui-monospace,Menlo,monospace;
+    font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--fog); margin-top:.45rem;
+  }
+  .lamp-btn{
+    margin-top:3rem; background:none; color:var(--salt); cursor:pointer;
+    border:1px solid rgba(233,223,203,.35); border-radius:2px;
+    padding:.7rem 1.4rem; font:inherit; font-size:.9rem;
+    transition:background .25s, color .25s;
+  }
+  .lamp-btn:hover{background:var(--lamp); color:var(--night); border-color:var(--lamp)}
+  .lamp-btn:focus-visible{outline:2px solid var(--lamp); outline-offset:3px}
+  body.dark .beam{opacity:0}
+  .beam{transition:opacity .8s}
+
+  @media (max-width:480px){
+    .entry{grid-template-columns:1fr; gap:.35rem}
+    .hour{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="beam" aria-hidden="true"></div>
+
+<main>
+  <p class="eyebrow">Station 41 · Watch log</p>
+  <h1>Ketterick <em>Point</em></h1>
+  <p class="coords">54°17′N 004°52′W — night of 3 November</p>
+
+  <div class="entry">
+    <span class="hour">18:40</span>
+    <p>Lit the lamp. Wick trimmed twice; it smoked for a minute and then settled.
+      <span class="cond">Visibility 6 nm · SW 12 kt</span></p>
+  </div>
+
+  <div class="entry">
+    <span class="hour">21:15</span>
+    <p>Fog came in off the bank faster than the glass predicted. Started the horn.
+      <span class="cond">Visibility 400 m · Horn on</span></p>
+  </div>
+
+  <div class="entry">
+    <span class="hour">01:05</span>
+    <p>A trawler passed close to the Skerries, no answer to the light. Logged her heading.
+      <span class="cond">Visibility 900 m · SW 20 kt</span></p>
+  </div>
+
+  <div class="entry">
+    <span class="hour">04:30</span>
+    <p>Fog thinned. Oil at two-thirds. Gulls on the gallery rail again, as always.
+      <span class="cond">Visibility 3 nm · Horn off</span></p>
+  </div>
+
+  <button class="lamp-btn" id="douse">Douse the lamp</button>
+</main>
+
+<script>
+  const btn = document.getElementById('douse');
+  btn.addEventListener('click', () => {
+    const off = document.body.classList.toggle('dark');
+    btn.textContent = off ? 'Light the lamp' : 'Douse the lamp';
+  });
+</script>
+</body>
+</html>
